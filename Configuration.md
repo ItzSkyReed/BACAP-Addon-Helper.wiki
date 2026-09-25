@@ -1,6 +1,6 @@
 # Configuration Specification
 
-This page provides a reference for the project configuration file (`config.yml`). The configuration engine manages validation routines, localization workflows, interactive checklists, and release packaging across multiple datapacks.
+This page provides a reference for the project configuration file (`config.yml`). The configuration engine manages validation routines, localization workflows, checklists, and release packaging across multiple datapacks.
 
 ---
 
@@ -59,28 +59,31 @@ templates:
 
 #### Properties
 
-* **`enabled`** (`boolean`): Master toggle for all validators inheriting from this template.
+* **`enabled`** (`boolean`, defaults to `true`): Master toggle for all validators inheriting from this template.
 * **`title_case_formatting`**: Ensures advancement titles follow standard English Title Case conventions.
-  * `enabled` (`boolean`): Enables title case linting.
-  * `severity` (`info` | `warning` | `error`): Log severity level when violations are caught.
-  * `use_default_minor_words` (`boolean`): Loads built-in lowercase conjunctions/prepositions.
-  * `minor_words` (`list<string>`): Custom words that remain lowercase unless placed at the beginning or end of a title.
-  * `allowed_titles` (`list<string>`): Exact titles exempted from Title Case rules (e.g., acronyms, intentional stylization).
+  * `enabled` (`boolean`, defaults to `true`): Enables title case linting.
+  * `severity` (`info` | `warning` | `error`, defaults to `info`): Log severity level when violations are caught.
+  * `use_default_minor_words` (`boolean`, defaults to `true`): Loads built-in lowercase conjunctions/prepositions.
+    > Default words are: "a", "an", "the", "and", "but", "or", "nor", "for", "yet", "so", "vs", "as", "at", "by", "in", "of", "off", "on", "per", "to", "via", "with", "from", "into" and roman numerals from I to XII
+  * `minor_words` (Optional `list<string>`): Custom words that remain lowercase unless placed at the beginning or end of a title.
+  * `allowed_titles` (Optional `list<string>`): Exact titles exempted from Title Case rules (e.g., acronyms, intentional stylization).
 * **`whitespace_trimming`**:
-  * `enabled` (`boolean`): Flags accidental leading or trailing whitespace in titles and descriptions.
-  * `severity` (`info` | `warning` | `error`): Logging level (recommended: `error`).
+  * `enabled` (`boolean`, defaults to `true`): Flags accidental leading or trailing whitespace in titles and descriptions.
+  * `severity` (`info` | `warning` | `error`, defaults to `info`): Logging level (recommended: `error`).
 * **`plain_text_usage`**:
-  * `enabled` (`boolean`): Disallows raw strings in text components to enforce translation keys (`translate`).
-  * `severity` (`info` | `warning` | `error`): Logging level.
-  * `include_default_strings` (`boolean`): Automatically allows built-in intended plain text strings, like `/trigger bac_timers` etc.
-  * `allowed_strings` (`list<string>`): Whitelist of literal strings permitted in raw text components.
+  * `enabled` (`boolean`, defaults to `true`): Disallows raw strings in text components to enforce translation keys (`translate`). Ignores lines that do not contain letters.
+  * `severity` (`info` | `warning` | `error`, defaults to `warning`): Logging level.
+  * `include_default_strings` (`boolean`, defaults to `true`): Automatically allows built-in intended plain text strings.
+    > Default strings are: `/trigger bac_timers`, `/trigger bac_progress`, `/trigger bac_dragon`, `/trigger bac_statistics`
+  * `allowed_strings` (Optional `list<string>`): Exact strings exempted from Plain Text Usage rules (e.g., `/trigger bacaped_mob_universe`).
 * **`reward_paths`**:
-  * `enabled` (`boolean`): Verifies that referenced `.mcfunction` reward files exist in the file tree and follow standard naming schemes.
-  * `severity` (`info` | `warning` | `error`): Logging level.
+  * `enabled` (`boolean`, defaults to `true`): Verifies that referenced `.mcfunction` reward files exist in the file tree and follow standard naming schemes.
+  * `severity` (`info` | `warning` | `error`, defaults to `error`): Logging level.
 * **`parent_references`**:
-  * `enabled` (`boolean`): Resolves parent advancement IDs across all loaded packs and checks for circular dependencies.
-  * `severity` (`info` | `warning` | `error`): Logging level.
+  * `enabled` (`boolean`, defaults to `true`): Resolves parent advancement IDs across all loaded packs and checks for circular dependencies and parent existance.
+  * `severity` (`info` | `warning` | `error`, defaults to `error`): Logging level.
 
+#### If any error-level issues are found, the release is blocked until they are resolved.
 ---
 
 ### 2.2. Language Pack (`templates.language_pack.<name>`)
@@ -97,6 +100,8 @@ templates:
       ignored_keys:
         - "DonationAlerts"
         - "Patreon"
+        - "Enhanced Discoveries"
+        - "Enhanced Discoveries Hardcore"
       base_translation_header: |-
         Enhanced Discoveries Language File
         Language: Your Language
@@ -105,12 +110,54 @@ templates:
 
 | Property | Type | Default | Description |
 | :--- | :--- | :--- | :--- |
-| `use_default_ignored_keys` | `boolean` | `true` | Excludes words that are already translated in BACAP Language Pack. |
+| `use_default_ignored_keys` | `boolean` | `true` | Excludes words that are already translated in BACAP Language Pack (the list of the words below). |
 | `exclude_vanilla_keys` | `boolean` | `true` | Ignores native Minecraft translation keys (`entity.minecraft.*`, `item.minecraft.*`). |
 | `remove_unused_keys` | `boolean` | `true` | Automatically prunes orphaned keys from existing translation files during synchronization. |
 | `ignored_keys` | `list<string>` | `[]` | Explicit keys or literals to exclude from discovery. |
 | `base_translation_header` | `string` | `""` | Multiline comment prepended to `base_translation.json`. Use `\|-` in YAML to preserve line breaks without adding a trailing empty newline. |
 
+### Default Ignored Keys
+
+By default, the following keys are ignored (grouped by category):
+
+<details>
+<summary>Click to view default ignored keys</summary>
+
+#### UI & Progress
+* `"To view progress, run:"`
+* `"Awarded for achieving"`
+* `"Experience"`
+
+#### Advancement Announcements
+* `"%1$s has made the advancement %2$s%3$s%4$s"`
+* `"%1$s has reached the goal %2$s%3$s%4$s"`
+* `"%1$s has completed the challenge %2$s%3$s%4$s"`
+* `"%1$s has completed the super challenge %2$s%3$s%4$s"`
+* `"%1$s has found the hidden advancement %2$s%3$s%4$s"`
+* `"%1$s has completed every advancement in the %2$s tab, earning them the advancement %3$s%4$s%5$s"`
+
+#### Tabs
+* `"Adventure"`
+* `"Animals"`
+* `"B&C Advancements"`
+* `"Biomes"`
+* `"Building"`
+* `"Challenges"`
+* `"Super Challenges"`
+* `"Enchanting"`
+* `"The End"`
+* `"Farming"`
+* `"Mining"`
+* `"Monsters"`
+* `"Nether"`
+* `"Potions"`
+* `"Redstone"`
+* `"Statistics"`
+* `"Weaponry"`
+
+</details>
+
+> **Note:** In future releases, this will include all translations from the **BACAP Language Pack**.
 ---
 
 ### 2.3. Checklist (`templates.checklist.<name>`)
@@ -130,10 +177,10 @@ templates:
 ```
 
 * **`distance`** (`integer`): Default entity search radius (in blocks) centered on the executing player.
-* **`style.complete_color`** (`string`): Hex code or named color applied to verified/found targets.
-* **`style.incomplete_color`** (`string`): Color applied to unverified/missing targets.
-* **`style.separator_color`** (`string`): Color applied to punctuation and connectors (commas, spaces).
-* **`style.divider_color`** (`string`): Color applied to top and bottom horizontal dividers.
+* **`style.complete_color`** (`string`, defaults to `#00a523`): Hex code or named color applied to verified/found targets.
+* **`style.incomplete_color`** (`string`, defaults to `#c2c2c2`): Color applied to unverified/missing targets.
+* **`style.separator_color`** (`string`, defaults to `#c2c2c2`): Color applied to punctuation and connectors (commas, spaces).
+* **`style.divider_color`** (`string`, defaults to `dark_gray`): Color applied to top and bottom horizontal dividers.
 <img width="895" height="300" alt="image" src="https://github.com/user-attachments/assets/e365a761-f67c-42a8-863b-e598d03b9d49" />
 
 ---
@@ -147,12 +194,12 @@ Each root key under `datapacks` defines an isolated pack configuration.
 The behavior of each pack is governed by its `type`:
 
 * **`reference`**: Read-only base pack (e.g., base BACAP). Used exclusively for resolving parent advancements and cross-pack namespace dependencies. Never modified on disk.
-* **`addon`**: Primary functional datapack containing advancements, milestones, functions, and interactive checklists.
+* **`addon`**: Primary functional datapack containing advancements, milestones, functions, etc.
 * **`compatibility_addon`**: Dependent sub-pack (e.g., Hardcore variant) linked to a parent addon pack to conditionally override rewards.
 
 ---
 
-### 3.2. Addon Configuration (`bacaped` example)
+### 3.2. Addon Configuration (`bacaped` as an example)
 
 ```yaml
 datapacks:
@@ -186,9 +233,9 @@ datapacks:
 * **`reward_namespace`** (`string`): Namespace where reward functions reside.
 * **`fanpacks_namespace`** (`string`): Namespace reserved for third-party addon hooks.
 * **`type`** (`string`): Set to `addon`.
-* **`release_name`** (`string`): Base filename used when packing release archives.
-* **`advancement_legend_mc_path`** (`string`): Namespaced path to the overarching completion function.
-* **`milestone_mc_paths`** (`map<string, string>`): Key-value map pairing milestone tabs (`adventure`, `monsters`, etc.) to their respective completion callback functions.
+* **`release_name`** (`string`, defaults to datapack <id>, in this case it is `bacaped`): Base filename used when packing release archives.
+* **`advancement_legend_mc_path`** (Optional `string`): The namespaced ID of the pack's "Legend" advancement. Used to automatically update its criteria with all non-hidden advancements.
+* **`milestone_mc_paths` (Optional `map<string, string>`): Maps tab names (e.g., adventure, monsters) to their milestone advancement IDs. Is used to automatically collect all non-hidden advancements from each tab and adds them as criteria to the corresponding milestone.
 
 ---
 
@@ -230,20 +277,53 @@ checklists:
 | `header_translate_key` | `string` | Yes | Translation key rendered as the chat header. |
 | `categories` | `list<object>` | Yes | Category and dimension sub-group definitions. |
 
+Example: 
+
+<img width="625" height="405" alt="image" src="https://github.com/user-attachments/assets/d870dfa1-6d13-473d-a675-61d684e7eaf5" />
+
+
 #### Category Fields
 
 * **`name`** (`string`): Unique category identifier.
-* **`advancement`** (`string`): Associated advancement ID required or updated by this category.
+* **`advancement`** (`string`): Associated advancement ID with optional criteria that will be granted for completing this category.
 * **`dimension_requirement`** (`string`): Optional dimension identifier (`minecraft:overworld`, `minecraft:the_nether`, `minecraft:the_end`). If specified, this section only executes if the player is in that dimension.
 * **`prefix_text`** (`string`): Label prefix displayed before entity list output.
 * **`prefix_color`** (`string`): Color of the prefix label.
-* **`entities`** (`list<string>`): List of entity IDs. Supports presets prefixed with `@` (e.g., `@all_overworld`, `@all_nether`, `@baby_zoo`).
+* **`entities`** (`list<string>`): List of entity IDs. Supports presets prefixed with `@`.
+
+### Built-in Entity Presets
+
+The following presets are available out of the box and can be referenced in your configuration. Keys are case-insensitive.
+
+| Preset | Aliases | Description | Total Mobs |
+|---|---|---|---|
+| **Overworld** | `overworld`, `all_overworld` | Overworld entity pool | 72 |
+| **Nether** | `nether`, `all_nether` | Nether entity pool | 12 |
+| **End** | `end`, `all_end` | End entity pool | 4 |
+| **Baby Zoo** | `baby_zoo`, `all_baby_mobs` | Breedable animal pool | 29 |
+
+<details>
+<summary>Click to view mob lists for each preset</summary>
+
+#### Overworld (`overworld`, `all_overworld`)
+`allay`, `armadillo`, `axolotl`, `bat`, `bee`, `bogged`, `breeze`, `camel`, `camel_husk`, `cat`, `cave_spider`, `chicken`, `cod`, `copper_golem`, `cow`, `creaking`, `creeper`, `dolphin`, `donkey`, `drowned`, `elder_guardian`, `evoker`, `fox`, `frog`, `glow_squid`, `goat`, `guardian`, `horse`, `husk`, `iron_golem`, `llama`, `mooshroom`, `mule`, `nautilus`, `ocelot`, `panda`, `parched`, `parrot`, `phantom`, `pig`, `pillager`, `polar_bear`, `pufferfish`, `rabbit`, `ravager`, `salmon`, `sheep`, `silverfish`, `skeleton`, `skeleton_horse`, `slime`, `sniffer`, `snow_golem`, `spider`, `squid`, `stray`, `sulfur_cube`, `tadpole`, `trader_llama`, `tropical_fish`, `turtle`, `vex`, `villager`, `vindicator`, `wandering_trader`, `warden`, `witch`, `wolf`, `zombie`, `zombie_horse`, `zombie_nautilus`, `zombie_villager`
+
+#### Nether (`nether`, `all_nether`)
+`blaze`, `ghast`, `happy_ghast`, `hoglin`, `magma_cube`, `piglin`, `piglin_brute`, `strider`, `wither`, `wither_skeleton`, `zoglin`, `zombified_piglin`
+
+#### End (`end`, `all_end`)
+`ender_dragon`, `enderman`, `endermite`, `shulker`
+
+#### Baby Zoo (`baby_zoo`, `all_baby_mobs`)
+`armadillo`, `axolotl`, `bee`, `camel`, `cat`, `chicken`, `cow`, `dolphin`, `donkey`, `fox`, `glow_squid`, `goat`, `happy_ghast`, `hoglin`, `horse`, `llama`, `mooshroom`, `mule`, `nautilus`, `ocelot`, `panda`, `pig`, `polar_bear`, `rabbit`, `sheep`, `sniffer`, `squid`, `strider`, `turtle`, `wolf`
+
+</details>
 
 ---
 
 ### 3.4. Compatibility Addon Configuration (`bacaped_hardcore`)
 
-Used when building variant distributions that adjust rewards without duplicating advancement logic.
+Similar to `addon` configuration but contains `compatibility_addon_settings` and `parent_datapack_id`. By default compatibility addons 
 
 ```yaml
 datapacks:
@@ -271,9 +351,11 @@ datapacks:
 
 #### Settings Reference
 
+Most compatibility addons do not need to override function settings, as reward loot, experience, and items typically remain unchanged. However, because advancement descriptions are modified, notification messages must be updated accordingly.
+
 * **`parent_datapack_id`** (`string`): Must match an existing pack key under `datapacks` (`bacaped`).
-* **`compatibility_addon_settings`**:
-  * `override_msg` (`boolean`): Replaces advancement announcement messages with variant-specific strings.
-  * `override_exp_rewards` (`boolean`): Overwrites experience grant commands in reward functions.
-  * `override_item_rewards` (`boolean`): Overwrites item giveaway loot tables or functions.
-  * `override_trophy_rewards` (`boolean`): Replaces cosmetic or physical trophy rewards.
+* **Optional `compatibility_addon_settings`**:
+  * `override_msg` (`boolean`, defaults to `true`): Replaces advancement announcement messages with addon-specific.
+  * `override_exp_rewards` (`boolean`, defaults to `false`): Overwrites experience grant commands in reward function.
+  * `override_item_rewards` (`boolean`, defaults to `false`): Overwrites item grant commands in reward function.
+  * `override_trophy_rewards` (`boolean`, defaults to `false`): Overwrites trophy grant commands in reward function.
