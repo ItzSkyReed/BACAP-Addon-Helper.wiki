@@ -110,54 +110,12 @@ templates:
 
 | Property | Type | Default | Description |
 | :--- | :--- | :--- | :--- |
-| `use_default_ignored_keys` | `boolean` | `true` | Excludes words that are already translated in BACAP Language Pack (the list of the words below). |
+| `use_default_ignored_keys` | `boolean` | `true` | Excludes words that are already translated in BACAP Language Pack. |
 | `exclude_vanilla_keys` | `boolean` | `true` | Ignores native Minecraft translation keys (`entity.minecraft.*`, `item.minecraft.*`). |
 | `remove_unused_keys` | `boolean` | `true` | Automatically prunes orphaned keys from existing translation files during synchronization. |
 | `ignored_keys` | `list<string>` | `[]` | Explicit keys or literals to exclude from discovery. |
 | `base_translation_header` | `string` | `""` | Multiline comment prepended to `base_translation.json`. Use `\|-` in YAML to preserve line breaks without adding a trailing empty newline. |
 
-### Default Ignored Keys
-
-By default, the following keys are ignored (grouped by category):
-
-<details>
-<summary>Click to view default ignored keys</summary>
-
-#### UI & Progress
-* `"To view progress, run:"`
-* `"Awarded for achieving"`
-* `"Experience"`
-
-#### Advancement Announcements
-* `"%1$s has made the advancement %2$s%3$s%4$s"`
-* `"%1$s has reached the goal %2$s%3$s%4$s"`
-* `"%1$s has completed the challenge %2$s%3$s%4$s"`
-* `"%1$s has completed the super challenge %2$s%3$s%4$s"`
-* `"%1$s has found the hidden advancement %2$s%3$s%4$s"`
-* `"%1$s has completed every advancement in the %2$s tab, earning them the advancement %3$s%4$s%5$s"`
-
-#### Tabs
-* `"Adventure"`
-* `"Animals"`
-* `"B&C Advancements"`
-* `"Biomes"`
-* `"Building"`
-* `"Challenges"`
-* `"Super Challenges"`
-* `"Enchanting"`
-* `"The End"`
-* `"Farming"`
-* `"Mining"`
-* `"Monsters"`
-* `"Nether"`
-* `"Potions"`
-* `"Redstone"`
-* `"Statistics"`
-* `"Weaponry"`
-
-</details>
-
-> **Note:** In future releases, this will include all translations from the **BACAP Language Pack**.
 ---
 
 ### 2.3. Checklist (`templates.checklist.<name>`)
