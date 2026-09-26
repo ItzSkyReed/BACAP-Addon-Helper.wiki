@@ -168,6 +168,7 @@ datapacks:
     fanpacks_namespace: "bacaped_fanpacks"
     type: "addon"
     release_name: "Enhanced Discoveries"
+    checklist_triggers_folder: "triggers_callback"
 
     advancement_legend_mc_path: "bacaped:bacap/enhanced_legend"
     milestone_mc_paths:
@@ -194,7 +195,7 @@ datapacks:
 * **`release_name`** (`string`, defaults to datapack <id>, in this case it is `bacaped`): Base filename used when packing release archives.
 * **`advancement_legend_mc_path`** (Optional `string`): The namespaced ID of the pack's "Legend" advancement. Used to automatically update its criteria with all non-hidden advancements.
 * **`milestone_mc_paths` (Optional `map<string, string>`): Maps tab names (e.g., adventure, monsters) to their milestone advancement IDs. Is used to automatically collect all non-hidden advancements from each tab and adds them as criteria to the corresponding milestone.
-
+* **`checklist_triggers_folder:`** (`Optional string`): Folder in which checklists (see [3.3](#33-checklists-datapacksidchecklists)) will be created. Can't be empty if checklists present.
 ---
 
 ### 3.3. Checklists (`datapacks.<id>.checklists[]`)
