@@ -318,3 +318,96 @@ Most compatibility addons do not need to override function settings, as reward l
   * `override_exp_rewards` (`boolean`, defaults to `false`): Overwrites experience grant commands in reward function.
   * `override_item_rewards` (`boolean`, defaults to `false`): Overwrites item grant commands in reward function.
   * `override_trophy_rewards` (`boolean`, defaults to `false`): Overwrites trophy grant commands in reward function.
+
+### 3.5. Custom Scoreboards and Points (`datapacks.<id>.custom_scores` & `datapacks.<id>.custom_points`)
+
+Configures custom scoreboards/points "update score" functions. The generator produces static `.mcfunction` files (`execute as @a[advancements={...}] run scoreboard ...`) alongside their registration tags in `#bacap_fanpacks:tags/function`.
+
+```yaml
+datapacks:
+  bacaped:
+    custom_scores:
+      - id: "ed_all_advancements"
+        scoreboard: "bacaped_all_advancements"
+        file_path: "update_score_all.mcfunction"
+        amount: 1
+        filter:
+          exclude_root: false
+          hidden: all
+
+      - id: "ed_advancements_only_hiddens"
+        scoreboard: "bacaped_advancements_only_hiddens"
+        file_path: "update_score_only_hiddens.mcfunction"
+        amount: 1
+        filter:
+          exclude_root: true
+          hidden: only
+
+    custom_points:
+      - id: "ed_points"
+        scoreboard: "bac_advancements_points"
+        source_scoreboard: "bac_points"
+        operation: "+="
+        file_path: "update_points.mcfunction"
+        filter:
+          exclude_root: true
+          hidden: all
+```
+
+---
+
+#### 3.5.1. Score Counters (`custom_scores[]`)
+
+Generates commands that increment a scoreboard counter by a static value for each completed advancement:
+```mcfunction
+execute as @a[advancements={<mc_path>=true}] run scoreboard players add @s <scoreboard> <amount>
+```
+
+| Field | Type | Required | Default | Description |
+| :--- | :--- | :--- | :--- | :--- |
+| `id` | `string` | Yes | — | Unique counter identifier within the datapack. |
+| `scoreboard` | `string` | Yes | — | Target Minecraft scoreboard objective name updated on the player. |
+| `file_path` | `string` | Yes | — | Relative destination file path inside `data/<reward_namespace>/function/`. Must end with `.mcfunction`. |
+| `amount` | `integer` | No | `1` | Value added to the scoreboard per matching completed advancement. |
+| `filter` | `object` | No | `{}` | Criteria defining which advancements are included (see [Filter Options](#353-filter-options-filter)). |
+
+---
+
+#### 3.5.2. Point Counters (`custom_points[]`)
+
+Generates scoreboard operation commands assigning points dynamically according to each advancement's tier:
+```mcfunction
+execute as @a[advancements={<mc_path>=true}] run scoreboard players operation @s <scoreboard> <operation> <tier> <source_scoreboard>
+```
+
+| Field | Type | Required | Default | Description |
+| :--- | :--- | :--- | :--- | :--- |
+| `id` | `string` | Yes | — | Unique point definition identifier within the datapack. |
+| `scoreboard` | `string` | Yes | — | Target player scoreboard objective receiving the calculated points. |
+| `source_scoreboard` | `string` | No | `"bac_points"` | Scoreboard storing baseline point values assigned to tier dummy players (`task`, `goal`, `challenge`, etc.). |
+| `operation` | `string` | No | `"+="` | Minecraft scoreboard math operator (`+=`, `=`, `-=`, etc.). |
+| `file_path` | `string` | Yes | — | Relative destination file path inside `data/<reward_namespace>/function/`. Must end with `.mcfunction`. |
+| `filter` | `object` | No | `{}` | Criteria defining which advancements are included (see [Filter Options](#353-filter-options-filter)). |
+
+---
+
+#### 3.5.3. Filter Options (`filter`)
+
+Configures which advancements are gathered during generation.
+
+```yaml
+filter:
+  datapacks: ["bacaped"]
+  exclude_root: true
+  hidden: exclude
+  tiers:
+    - challenge
+    - super_challenge
+```
+
+| Property | Type | Default | Description |
+| :--- | :--- | :--- | :--- |
+| `datapacks` | `list<string>` | `[<current_datapack_id>]` | Datapack IDs whose advancements are evaluated. If omitted, only advancements belonging to the parent datapack are included. Specify `["*"]` or `["@all"]` to collect advancements across all loaded packs. |
+| `exclude_root` | `boolean` | `false` | When `true`, tab root advancements (`tier: root`) are skipped. Set to `false` to count every advancement. |
+| `hidden` | `string` | `exclude` | Filter rule for hidden advancements: <br>• `exclude`: Skips hidden advancements.<br>• `only`: Counts exclusively hidden advancements.<br>• `all`: Includes both standard and hidden advancements without distinction. |
+| `tiers` | `list<string>` | `[]` | Optional whitelist of allowed tiers (`task`, `goal`, `challenge`, `super_challenge`, `hidden`, `milestone`, `advancement_legend`). If omitted or empty, all non-excluded tiers are included. |
