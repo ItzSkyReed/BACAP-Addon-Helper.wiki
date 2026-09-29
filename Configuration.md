@@ -1,5 +1,3 @@
-# Configuration Specification
-
 This page provides a reference for the project configuration file (`config.yml`). The configuration engine manages validation routines, localization workflows, checklists, and release packaging across multiple datapacks.
 
 ---
