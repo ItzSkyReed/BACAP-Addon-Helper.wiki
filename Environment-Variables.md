@@ -1,5 +1,3 @@
-## Environment Variables (.env)
-
 To enable automated synchronization via the **Sync Packs to Minecraft** menu, create a `.env` file in your root working directory or set system environment variables. The tool verifies each target path and performs a clean copy of your packs directly into your local Minecraft installation:
 
 ```env
