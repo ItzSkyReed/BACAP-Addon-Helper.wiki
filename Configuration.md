@@ -473,6 +473,10 @@ The final output is an array of advancement documentation objects:
   {
     "title": "Advancement Info",
     "description": "This mod can be useful for completing advancements",
+    "alternative_descriptions":
+      {
+        "Hardcore": "This mod is useless :D"
+      }
     "tier": "hidden",
     "tab": "adventure",
     "mc_path": "bacaped:adventure/advancement_info",
