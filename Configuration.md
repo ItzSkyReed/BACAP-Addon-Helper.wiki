@@ -519,6 +519,7 @@ The final output is an array of advancement documentation objects:
 | `parent` | `string` | Yes | Parent advancement ID, or `null` if it is a root advancement. |
 | `rewards` | `object` | Yes | Advancement rewards entry, or `null` if no rewards exist. |
 | `requirements` | `map<string, string>` | Yes | Key-value pairs mapping `section_name` to actual requirements. |
+| `alternative_descriptions` | `map<string, string>` | Yes | Key-value pairs mapping `section_name` to alternative compatibility addons descriptions. |
 
 #### Rewards Entry (`RewardsDocEntry`)
 
