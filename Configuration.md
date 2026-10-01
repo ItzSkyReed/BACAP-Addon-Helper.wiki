@@ -10,7 +10,7 @@ Top-level paths define root directories used during execution.
 registry_path: "./registries"
 release_path: "./releases"
 ```
-```
+
 
 | Key | Type | Description |
 | :--- | :--- | :--- |
@@ -26,6 +26,7 @@ document_generator:
   requirements_directory: "./requirements"
   output_directory: "./docs"
 ```
+
 | Key | Type | Description |
 | :--- | :--- | :--- |
 | `requirements_directory` | `string` | Path to the directory where actual advancement requirement YAML files and stubs are stored. |
