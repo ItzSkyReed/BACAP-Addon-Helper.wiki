@@ -7,7 +7,7 @@ This page provides a reference for the project configuration file (`config.yml`)
 Top-level paths define root directories used during execution.
 
 ```yaml
-registry_base_path: "./registries"
+registry_path: "./registries"
 release_path: "./releases"
 ```
 
