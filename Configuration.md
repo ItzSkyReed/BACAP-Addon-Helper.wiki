@@ -16,6 +16,21 @@ release_path: "./releases"
 | `registry_base_path` | `string` | Path to extracted Minecraft registry JSON files (generated via [registry-dumper](https://github.com/ItzSkyReed/registry-dumper)). Used to validate entity types, items, blocks etc. |
 | `release_path` | `string` | Output directory where built release archives (`.zip`) are saved. |
 
+### 1.1. Documentation Generator Settings (`document_generator`)
+
+Configures paths for automated advancement documentation export and human-readable requirement tracking.
+
+```yaml
+document_generator:
+  requirements_directory: "./requirements"
+  output_directory: "./docs"
+
+| Key | Type | Description |
+| :--- | :--- | :--- |
+| `requirements_directory` | `string` | Path to the directory where actual advancement requirement YAML files and stubs are stored. |
+| `output_directory` | `string` | Output directory where final generated documentation JSON files are written. |
+
+
 ---
 
 ## 2. Templates
@@ -179,6 +194,10 @@ datapacks:
     language_pack:
       template: default
       path: "./resourcepacks/Enhanced_Discoveries_Language_Pack"
+    
+    document_generator:
+      enable: true
+      section_name: "default"
 
     checklists: [...]
 ```
@@ -194,6 +213,12 @@ datapacks:
 * **`advancement_legend_mc_path`** (Optional `string`): The namespaced ID of the pack's "Legend" advancement. Used to automatically update its criteria with all non-hidden advancements.
 * **`milestone_mc_paths` (Optional `map<string, string>`): Maps tab names (e.g., adventure, monsters) to their milestone advancement IDs. Is used to automatically collect all non-hidden advancements from each tab and adds them as criteria to the corresponding milestone.
 * **`checklist_triggers_folder:`** (`Optional string`): Folder in which checklists (see [3.3](#33-checklists-datapacksidchecklists)) will be created. Can't be empty if checklists present.
+* **Optional `document_generator`**:
+  * `enable` (`boolean`, defaults to `false`): Enables documentation generation for this datapack.
+  * `section_name` (`string`, defaults to `default`): The key used when reading/writing requirement descriptions for this pack. Use `"default"` for base addons, and custom identifiers (e.g., `"Hardcore"`) for compatibility sub-packs to document alternative criteria.
+* **Optional `language_pack`**:
+  * `template` (`optional string`): Optional template from `templates`.
+  * `path` (`string`): The path to the language pack directory.
 ---
 
 ### 3.3. Checklists (`datapacks.<id>.checklists[]`)
@@ -409,3 +434,113 @@ filter:
 | `exclude_root` | `boolean` | `false` | When `true`, tab root advancements (`tier: root`) are skipped. Set to `false` to count every advancement. |
 | `hidden` | `string` | `exclude` | Filter rule for hidden advancements: <br>• `exclude`: Skips hidden advancements.<br>• `only`: Counts exclusively hidden advancements.<br>• `all`: Includes both standard and hidden advancements without distinction. |
 | `tiers` | `list<string>` | `[]` | Optional whitelist of allowed tiers (`task`, `goal`, `challenge`, `super_challenge`, `hidden`, `milestone`, `advancement_legend`). If omitted or empty, all non-excluded tiers are included. |
+
+
+## 4. Documentation Generation
+
+When `document_generator.enable` is set to `true`, the generator outputs structured JSON documentation for each advancement and maintains manual requirement stub files in YAML format.
+
+---
+
+### 4.1. Requirements Format (`requirements/*.yaml`)
+
+Must contain actual descriptions of the required advancements. inside `requirements_directory`.
+
+Missing advancement keys are automatically appended as stubs:
+
+```yaml
+# Auto-generated stubs (Added: 2026-09-30 22:56)
+
+bacaped:adventure/fake_netherite_armor:
+  default:
+
+bacaped:adventure/advancement_info:
+  default: |-
+    First line ofrequirement.
+    Second line of the requirement.
+  Hardcore: |-
+    Complete without taking any fall damage.
+```
+
+> Multiline strings in YAML: Use the |- block scalar indicator to write multi-line text without trailing empty newlines. Newlines are preserved as \n in the compiled JSON.
+Each advancement ID (mc_path) maps to a dictionary of sections defined by the datapack's section_name property (e.g. default, Hardcore).
+
+### 4.2. Output Schema (docs/<datapack_id>.json)
+The final output is an array of advancement documentation objects:
+
+```json
+[
+  {
+    "title": "Advancement Info",
+    "description": "This mod can be useful for completing advancements",
+    "tier": "hidden",
+    "tab": "adventure",
+    "mc_path": "bacaped:adventure/advancement_info",
+    "parent": "minecraft:adventure/root",
+    "rewards": {
+      "experience": 50,
+      "items": [],
+      "trophies": [
+        {
+          "id": "minecraft:cobblestone_stairs",
+          "count": 1,
+          "title": "Advancement's Stairs",
+          "description": "Shows more information about advancement\nrequirements",
+          "title_color": "#B0CCD8",
+          "enchantments": {
+            "minecraft:unbreaking": 3
+          },
+          "unbreakable": false
+        }
+      ]
+    },
+    "requirements": {
+      "default": "First line of detailed manual requirement.\nSecond line of the requirement.",
+      "Hardcore": "Complete without taking any fall damage."
+    }
+  }
+]
+```
+### Field Reference
+
+#### Advancement Entry (`AdvancementDocEntry`)
+
+| Field | Type | Nullable | Description |
+| :--- | :--- | :--- | :--- |
+| `title` | `string` | No | Translated or raw advancement title. |
+| `description` | `string` | No | Translated advancement description. |
+| `tier` | `string` | No | Tier (`task`, `goal`, `challenge`, `super_challenge`, `hidden`, `milestone`, `advancement_legend`, `root`). |
+| `tab` | `string` | No | Identifier of the tab category (e.g. `adventure`, `monsters`, `super_challenges`). |
+| `mc_path` | `string` | No | Full namespaced identifier (`namespace:tab/id`). |
+| `parent` | `string` | Yes | Parent advancement ID, or `null` if it is a root advancement. |
+| `rewards` | `object` | Yes | Advancement rewards entry, or `null` if no rewards exist. |
+| `requirements` | `map<string, string>` | Yes | Key-value pairs mapping `section_name` to actual requirements. |
+
+#### Rewards Entry (`RewardsDocEntry`)
+
+| Field | Type | Nullable | Description |
+| :--- | :--- | :--- | :--- |
+| `experience` | `integer` | Yes | Experience points granted upon completion. |
+| `items` | `list<ItemRewardDocEntry>` | Yes | Items granted by the reward function. |
+| `trophies` | `list<TrophyDocEntry>` | Yes | Custom trophy items granted by the reward function. |
+
+#### Item Reward (`ItemRewardDocEntry`)
+
+| Field | Type | Nullable | Description |
+| :--- | :--- | :--- | :--- |
+| `id` | `string` | No | Minecraft item identifier (e.g. `minecraft:diamond`). |
+| `count` | `integer` | No | Stack count. |
+| `enchantments` | `map<string, integer>` | Yes | Map of enchantment IDs to levels. |
+| `custom_name` | `string` | Yes | Custom display name component. |
+
+#### Trophy Reward (`TrophyDocEntry`)
+
+| Field | Type | Nullable | Description |
+| :--- | :--- | :--- | :--- |
+| `id` | `string` | No | Minecraft item identifier (e.g. `minecraft:diamond`). |
+| `count` | `integer` | No | Stack count. |
+| `title` | `string` | Yes | Custom trophy display title. |
+| `description` | `string` | Yes | Trophy lore description (lines separated by `\n`). |
+| `title_color` | `string` | Yes | Hex color (`#RRGGBB`) or named color used for the trophy title. |
+| `enchantments` | `map<string, integer>` | Yes | Map of enchantment IDs to levels applied to the trophy. |
+| `unbreakable` | `boolean` | No | Whether the item has the `unbreakable` component flag set. |
