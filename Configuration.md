@@ -514,6 +514,8 @@ The final output is an array of advancement documentation objects:
 | Field | Type | Nullable | Description |
 | :--- | :--- | :--- | :--- |
 | `title` | `string` | No | Translated or raw advancement title. |
+| `frame` | `string` | No | Advancement frame. |
+| `icon_id` | `string` | No | Item id of the advancement display. |
 | `description` | `string` | No | Translated advancement description. |
 | `tier` | `string` | No | Tier (`task`, `goal`, `challenge`, `super_challenge`, `hidden`, `milestone`, `advancement_legend`, `root`). |
 | `tab` | `string` | No | Identifier of the tab category (e.g. `adventure`, `monsters`, `super_challenges`). |
@@ -522,6 +524,7 @@ The final output is an array of advancement documentation objects:
 | `rewards` | `object` | Yes | Advancement rewards entry, or `null` if no rewards exist. |
 | `requirements` | `map<string, string>` | Yes | Key-value pairs mapping `section_name` to actual requirements. |
 | `alternative_descriptions` | `map<string, string>` | Yes | Key-value pairs mapping `section_name` to alternative compatibility addons descriptions. |
+| `player_head_data` | `PlayerHeadDocEntry` | Yes| Player head information if `id = player_head`. |
 
 #### Rewards Entry (`RewardsDocEntry`)
 
@@ -539,6 +542,7 @@ The final output is an array of advancement documentation objects:
 | `count` | `integer` | No | Stack count. |
 | `enchantments` | `map<string, integer>` | Yes | Map of enchantment IDs to levels. |
 | `custom_name` | `string` | Yes | Custom display name component. |
+| `player_head_data` | `PlayerHeadDocEntry` | Yes| Player head information if `id = player_head`. |
 
 #### Trophy Reward (`TrophyDocEntry`)
 
@@ -551,3 +555,12 @@ The final output is an array of advancement documentation objects:
 | `title_color` | `string` | Yes | Hex color (`#RRGGBB`) or named color used for the trophy title. |
 | `enchantments` | `map<string, integer>` | Yes | Map of enchantment IDs to levels applied to the trophy. |
 | `unbreakable` | `boolean` | No | Whether the item has the `unbreakable` component flag set. |
+| `player_head_data` | `PlayerHeadDocEntry` | Yes| Player head information if `id = player_head`. |
+
+
+#### Player Head Data (`PlayerHeadDocEntry`)
+
+| Field | Type | Nullable | Description |
+| :--- | :--- | :--- | :--- |
+| `id` | `uuid` | Yes | Player UUID |
+| `texture_hash` | `string` | Yes | Texture hash to get player skin from `[minecraft.textures](http://textures.minecraft.net/texture/)`. |
