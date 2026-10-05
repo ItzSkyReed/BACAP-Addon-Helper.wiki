@@ -35,3 +35,38 @@ BACAP Addon Helper supports only standard 16 tabs (roots):
 | redstone    | Redstone         |
 | statistics  | Statistics       |
 | weaponry    | Weaponry         |
+
+## 3. Teams
+Bacap Addon Helper supports only 16 standard teams: `aqua`, `black`, `blue`, `dark_aqua`, `dark_blue`, `dark_gray`, `dark_green`, `dark_purple`, `dark_red`, `gold`, `gray`, `green`, `red`, `white`, `yellow`.
+
+## 4. Reward Functions
+Reward Functions must have the same structure as BACAP/ED
+
+### Macro Functions
+Macro files must have this line: 
+`function <datapack_reward_namespace>:advancement_made_macro {adv_id:"<advancement mc path>",reward_id:"<reward id, generally adv_id without namespace>",tier:"<one of supported tiers>"}`
+
+### Msg Functions
+Msg files must have this line: 
+`tellraw @a {translate:"<translation key for the correspond tier>",with:[{selector:"@s"},{text:"[",color:"<tier title color>"},{translate:"<advancement title>",color:"<tier title color>",hover_event:{action:"show_text",value:{translate:"<advancement title>",color:"<tier title color>",extra:[{text:"\n"},{translate:"<advancement description>",color:"<advancement description color>"},{text:"\n\n"},{translate:"%1$s tab",with:[{translate:"<advancement tab display name>"}],color:"gray",italic:true}]}}},{text:"]",color:"<tier title color>"}]}`
+
+### Experience Functions
+Experience files must have these lines:
+- Tellraw line with such syntax: `tellraw @s {text:" +<exp count> ",color:"blue",extra:[{translate:"Experience"}]}`
+- Exp line with such syntax: `xp add @s <exp count>`
+
+### Item Reward Functions
+Each item reward has this two lines:
+- Tellraw line with such syntax: `tellraw @s {text:" +<count> ",color:"green",extra:[{translate:"<item translation key>"}]}`
+- Give line with such syntax: `give @s <item_id>[<optional item components>`
+
+### Trophy Functions
+Each trophy has this two lines:
+- Tellraw line with such syntax: `tellraw @s {text:" +<count> ",color:"gold",extra:[{translate:"<trophy title>"}]}`
+- Give line with such syntax: `give @s <item_id>[<any other item components>, minecraft:custom_name={translate:"<trophy title>",color:"<trophy color>",bold:true,italic:false}, minecraft:lore=[{translate:"<Trophy description line 1>",color:"#B0CCD8"},{translate:"<Trophy description line 2>",color:"#B0CCD8"},{text:" "},{translate:"Awarded for achieving",color:"gray"},{translate:"<advancement title>",color:"#FF55FF",italic:false}], minecraft:custom_model_data={strings:["<unique custom model data made from trophy title (here it can be "bacaped:advancement_s_stairs"]}, minecraft:custom_data={Trophy:1}]`
+
+
+X. Misc values
+- Bacap Addon Helper supports `update_score`, `update_points`, etc. but only with standard scoreboard names: `bac_advancements` for `update_score`, `bac_advancements_points` for `update_points`, `bac_obtained` for general advancement coop syncing (`coop_update`, `coop_update_team_{team_name}` and `grant_trophies`, `bac_points` for points values.
+- `bacap_fanpacks` scoreboard for Fanpacks tag generation
+- Default divider used in timers, statistics triggers: `                                             ` (this is a line of spaces yes), with `dark_gray` color.
