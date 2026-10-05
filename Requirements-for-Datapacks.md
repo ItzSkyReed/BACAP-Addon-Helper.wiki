@@ -64,7 +64,10 @@ Each item reward has this two lines:
 Each trophy has this two lines:
 - Tellraw line with such syntax: `tellraw @s {text:" +<count> ",color:"gold",extra:[{translate:"<trophy title>"}]}`
 - Give line with such syntax: `give @s <item_id>[<any other item components>, minecraft:custom_name={translate:"<trophy title>",color:"<trophy color>",bold:true,italic:false}, minecraft:lore=[{translate:"<Trophy description line 1>",color:"#B0CCD8"},{translate:"<Trophy description line 2>",color:"#B0CCD8"},{text:" "},{translate:"Awarded for achieving",color:"gray"},{translate:"<advancement title>",color:"#FF55FF",italic:false}], minecraft:custom_model_data={strings:["<unique custom model data made from trophy title (here it can be "bacaped:advancement_s_stairs"]}, minecraft:custom_data={Trophy:1}]`
-
+Bacap Addon Helper also supports `summon` trophies, in that case it will look like this:
+- Tellraw line with such syntax: `tellraw @s {text:" +<count> ",color:"gold",extra:[{translate:"<trophy title>"}]}`
+- Second tellraw line with description `tellraw @s {translate:" The trophy appeared at the place of your death",color:"gray"}`
+- Summon line with such syntax: `summon minecraft:item ~ ~ ~ {Invulnerable:true,Item:{id:"<item_id>",count:1,components:{"minecraft:lore":[{translate:"<trophy description line 1>",color:"<trophy description color>"},{text:" "},{translate:"Awarded for achieving",color:"gray"},{translate:"<trophy title>",color:"#75E1FF",italic:false}],"minecraft:custom_name":{translate:"<advancement title>",color:"#F6FFDF",bold:true,italic:false},"minecraft:custom_model_data":{strings:["<unique custom model data made from trophy title (here it can be "bacaped:advancement_s_stairs>"]},"minecraft:custom_data":{Trophy:1}}}}`
 
 X. Misc values
 - Bacap Addon Helper supports `update_score`, `update_points`, etc. but only with standard scoreboard names: `bac_advancements` for `update_score`, `bac_advancements_points` for `update_points`, `bac_obtained` for general advancement coop syncing (`coop_update`, `coop_update_team_{team_name}` and `grant_trophies`, `bac_points` for points values.
