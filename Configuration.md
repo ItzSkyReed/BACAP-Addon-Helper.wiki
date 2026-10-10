@@ -521,7 +521,7 @@ The final output is an array of advancement documentation objects:
 | `tab` | `string` | No | Identifier of the tab category (e.g. `adventure`, `monsters`, `super_challenges`). |
 | `mc_path` | `string` | No | Full namespaced identifier (`namespace:tab/id`). |
 | `parent` | `ParentAdvancementDocEntry` | Yes | Parent advancement object that contains `mc_path` or detailed info including title, description, etc. `null` for roots.|
-| `rewards` | `object` | Yes | Advancement rewards entry, or `null` if no rewards exist. |
+| `rewards` | `RewardsDocEntry` | Yes | Advancement rewards entry, or `null` if no rewards exist. |
 | `requirements` | `map<string, string>` | Yes | Key-value pairs mapping `section_name` to actual requirements. |
 | `alternative_descriptions` | `map<string, string>` | Yes | Key-value pairs mapping `section_name` to alternative compatibility addons descriptions. |
 | `player_head_data` | `PlayerHeadDocEntry` | Yes| Player head information if `id = player_head`. |
