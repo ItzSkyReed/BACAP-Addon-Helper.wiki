@@ -520,7 +520,7 @@ The final output is an array of advancement documentation objects:
 | `tier` | `string` | No | Tier (`task`, `goal`, `challenge`, `super_challenge`, `hidden`, `milestone`, `advancement_legend`, `root`). |
 | `tab` | `string` | No | Identifier of the tab category (e.g. `adventure`, `monsters`, `super_challenges`). |
 | `mc_path` | `string` | No | Full namespaced identifier (`namespace:tab/id`). |
-| `parent` | `string` | Yes | Parent advancement ID, or `null` if it is a root advancement. |
+| `parent` | `ParentAdvancementDocEntry` | Yes | Parent advancement object that contains `mc_path` or detailed info including title, description, etc. `null` for roots.|
 | `rewards` | `object` | Yes | Advancement rewards entry, or `null` if no rewards exist. |
 | `requirements` | `map<string, string>` | Yes | Key-value pairs mapping `section_name` to actual requirements. |
 | `alternative_descriptions` | `map<string, string>` | Yes | Key-value pairs mapping `section_name` to alternative compatibility addons descriptions. |
@@ -564,3 +564,16 @@ The final output is an array of advancement documentation objects:
 | :--- | :--- | :--- | :--- |
 | `id` | `uuid` | Yes | Player UUID |
 | `texture_hash` | `string` | Yes | Texture hash to get player skin from `[minecraft.textures](http://textures.minecraft.net/texture/)`. |
+
+#### Parent advancement data (`ParentAdvancementDocEntry`)
+
+| Field | Type | Nullable | Description |
+| :--- | :--- | :--- | :--- |
+| `title` | `string` | Yes| Translated or raw advancement title. |
+| `frame` | `string` | Yes | Advancement frame. |
+| `icon_id` | `string` | Yes | Item id of the advancement display. |
+| `description` | `string` | Yes | Translated advancement description. |
+| `tier` | `string` | Yes | Tier (`task`, `goal`, `challenge`, `super_challenge`, `hidden`, `milestone`, `advancement_legend`, `root`). |
+| `tab` | `string` | Yes | Identifier of the tab category (e.g. `adventure`, `monsters`, `super_challenges`). |
+| `mc_path` | `string` | No | Full namespaced identifier (`namespace:tab/id`). |
+| `player_head_data` | `PlayerHeadDocEntry` | Yes| Player head information if `id = player_head`. |
