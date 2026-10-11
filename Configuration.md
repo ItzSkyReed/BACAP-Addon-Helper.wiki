@@ -518,7 +518,7 @@ The final output is an array of advancement documentation objects:
 | `icon_id` | `string` | No | Item id of the advancement display. |
 | `description` | `string` | No | Translated advancement description. |
 | `tier` | `string` | No | Tier (`task`, `goal`, `challenge`, `super_challenge`, `hidden`, `milestone`, `advancement_legend`, `root`). |
-| `tab` | `string` | No | Identifier of the tab category (e.g. `adventure`, `monsters`, `super_challenges`). |
+| `tab` | `string` | No | Identifier of the tab category (e.g. `adventure`, `monsters`, `challenges`). |
 | `mc_path` | `string` | No | Full namespaced identifier (`namespace:tab/id`). |
 | `parent` | `ParentAdvancementDocEntry` | Yes | Parent advancement object that contains `mc_path` or detailed info including title, description, etc. `null` for roots.|
 | `rewards` | `RewardsDocEntry` | Yes | Advancement rewards entry, or `null` if no rewards exist. |
@@ -574,6 +574,5 @@ The final output is an array of advancement documentation objects:
 | `icon_id` | `string` | Yes | Item id of the advancement display. |
 | `description` | `string` | Yes | Translated advancement description. |
 | `tier` | `string` | Yes | Tier (`task`, `goal`, `challenge`, `super_challenge`, `hidden`, `milestone`, `advancement_legend`, `root`). |
-| `tab` | `string` | Yes | Identifier of the tab category (e.g. `adventure`, `monsters`, `super_challenges`). |
 | `mc_path` | `string` | No | Full namespaced identifier (`namespace:tab/id`). |
 | `player_head_data` | `PlayerHeadDocEntry` | Yes| Player head information if `id = player_head`. |
