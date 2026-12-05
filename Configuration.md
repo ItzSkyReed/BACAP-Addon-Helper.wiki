@@ -196,6 +196,7 @@ datapacks:
     language_pack:
       template: default
       path: "./resourcepacks/Enhanced_Discoveries_Language_Pack"
+      release_name: "Enhanced Discoveries Language Pack"
     
     document_generator:
       enable: true
@@ -221,6 +222,7 @@ datapacks:
 * **Optional `language_pack`**:
   * `template` (`optional string`): Optional template from `templates`.
   * `path` (`string`): The path to the language pack directory.
+  * `release_name` (`string`): Optional archive name (defaults to the datapack release name + " Language Pack")
 ---
 
 ### 3.3. Checklists (`datapacks.<id>.checklists[]`)
