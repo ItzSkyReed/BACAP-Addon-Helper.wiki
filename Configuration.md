@@ -181,6 +181,20 @@ datapacks:
     main_namespace: "bacaped"
     reward_namespace: "bacaped_rewards"
     fanpacks_namespace: "bacaped_fanpacks"
+
+    custom_tabs:
+      secrets:
+        display_name: "Secrets"
+        color: "#8E44AD"
+
+      pointless_statistics:
+        display_name: "Pointless Statistics"
+        color: "#E69138"
+
+      mob_collection:
+        display_name: "Mob Collection"
+        color: "#6AA84F"
+
     type: "addon"
     release_name: "Enhanced Discoveries"
     checklist_triggers_folder: "triggers_callback"
@@ -211,6 +225,12 @@ datapacks:
 * **`main_namespace`** (`string`): Primary data namespace for advancements and core functions.
 * **`reward_namespace`** (`string`): Namespace where reward functions reside.
 * **`fanpacks_namespace`** (`string`): Namespace reserved for third-party addon hooks.
+* **`custom_tabs`** (Optional `map<string, object>`): Defines additional advancement tabs alongside the predefined BACAP tabs. Each key represents the tab's folder name (e.g., `secrets` in `bacaped_rewards:secrets/example`). Custom tabs are registered globally and are available to all loaded datapacks.
+  * `display_name` (`string`): Human-readable name of the tab, used in the editor and advancement messages.
+  * `color` (`string`): Hexadecimal color in `#RRGGBB` format used to represent the tab in the UI.
+  * Folder names may only contain lowercase letters, digits, underscores, hyphens, and dots.
+  * Predefined BACAP tabs cannot be overridden. Multiple datapacks may declare the same custom tab as long as their definitions are identical.
+  * Custom tabs can also be referenced in `milestone_mc_paths`.
 * **`type`** (`string`): Set to `addon`.
 * **`release_name`** (`string`, defaults to datapack <id>, in this case it is `bacaped`): Base filename used when packing release archives.
 * **`advancement_legend_mc_path`** (Optional `string`): The namespaced ID of the pack's "Legend" advancement. Used to automatically update its criteria with all non-hidden advancements.
